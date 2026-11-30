@@ -1,0 +1,8 @@
+*.o
+*.d
+/main
+/labs/01_arm64/compile_process/main
+/labs/01_arm64/compile_process/main.i
+/labs/01_arm64/memory/main
+/labs/lab00_environment/hello_arm64
+/labs/lab00_environment/hello_x86
