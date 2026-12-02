@@ -1,0 +1,23 @@
+
+boot.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000040080000 <_start>:
+    40080000:	d2800140 	mov	x0, #0xa                   	// #10
+    40080004:	d2800281 	mov	x1, #0x14                  	// #20
+    40080008:	8b010002 	add	x2, x0, x1
+    4008000c:	d5384243 	mrs	x3, currentel
+    40080010:	d342fc63 	lsr	x3, x3, #2
+    40080014:	d2a80404 	mov	x4, #0x40200000            	// #1075838976
+    40080018:	f9000082 	str	x2, [x4]
+    4008001c:	f9400085 	ldr	x5, [x4]
+    40080020:	eb05005f 	cmp	x2, x5
+    40080024:	54000061 	b.ne	40080030 <boot_success+0x8>  // b.any
+
+0000000040080028 <boot_success>:
+    40080028:	d2800026 	mov	x6, #0x1                   	// #1
+    4008002c:	14000000 	b	4008002c <boot_success+0x4>
+    40080030:	d2800006 	mov	x6, #0x0                   	// #0
+    40080034:	14000000 	b	40080034 <boot_success+0xc>
