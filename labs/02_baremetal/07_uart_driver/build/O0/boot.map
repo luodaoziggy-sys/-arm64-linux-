@@ -1,0 +1,192 @@
+
+Discarded input sections
+
+ .comment       0x0000000000000000       0x2e build/O0/kernel/main.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/kernel/main.o
+ .comment       0x0000000000000000       0x2e build/O0/lib/memory.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/lib/memory.o
+ .comment       0x0000000000000000       0x2e build/O0/lib/string.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/lib/string.o
+ .comment       0x0000000000000000       0x2e build/O0/drivers/uart.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/drivers/uart.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/boot/start.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM              0x0000000040100000 0x0000000007f80000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x0000000040100000                . = ORIGIN (RAM)
+                0x0000000040100000                __image_start = .
+
+.text           0x0000000040100000      0x814
+                0x0000000040100000                __text_start = .
+ *(.text.boot)
+ .text.boot     0x0000000040100000       0xb8 build/O0/boot/start.o
+                0x0000000040100000                _start
+                0x0000000040100028                stack_initialized
+                0x0000000040100050                data_init_done
+                0x0000000040100068                bss_init_done
+                0x000000004010006c                kernel_returned
+                0x0000000040100078                boot_success
+                0x000000004010007c                boot_error
+ *(.text)
+ .text          0x00000000401000b8      0x208 build/O0/kernel/main.o
+                0x0000000040100134                kernel_main
+ .text          0x00000000401002c0      0x258 build/O0/lib/memory.o
+                0x00000000401002c0                memset
+                0x0000000040100324                memcpy
+                0x0000000040100394                memmove
+                0x0000000040100474                memcmp
+ .text          0x0000000040100518       0x40 build/O0/lib/string.o
+                0x0000000040100518                strlen
+ .text          0x0000000040100558      0x2bc build/O0/drivers/uart.o
+                0x0000000040100594                uart_init
+                0x0000000040100664                uart_putc
+                0x00000000401006a8                uart_getc
+                0x0000000040100714                uart_try_getc
+                0x0000000040100780                uart_puts
+                0x00000000401007e0                uart_flush
+ .text          0x0000000040100814        0x0 build/O0/boot/start.o
+ *(.text.*)
+                0x0000000040100814                __text_end = .
+
+.iplt           0x0000000040100814        0x0
+ .iplt          0x0000000040100814        0x0 build/O0/kernel/main.o
+
+.rodata         0x0000000040100820      0x19e
+                0x0000000040100820                __rodata_start = .
+ *(.rodata)
+ .rodata        0x0000000040100820      0x19e build/O0/kernel/main.o
+ *(.rodata.*)
+                0x00000000401009be                __rodata_end = .
+
+.rela.dyn       0x00000000401009c0        0x0
+ .rela.iplt     0x00000000401009c0        0x0 build/O0/kernel/main.o
+ .rela.text.boot
+                0x00000000401009c0        0x0 build/O0/kernel/main.o
+
+.data           0x0000000040101000        0x8
+                0x0000000040101000                __data_start = .
+ *(.data)
+ .data          0x0000000040101000        0x4 build/O0/kernel/main.o
+                0x0000000040101000                initialized_value
+ .data          0x0000000040101004        0x0 build/O0/lib/memory.o
+ .data          0x0000000040101004        0x0 build/O0/lib/string.o
+ .data          0x0000000040101004        0x0 build/O0/drivers/uart.o
+ .data          0x0000000040101004        0x0 build/O0/boot/start.o
+ *(.data.*)
+                0x0000000040101008                . = ALIGN (0x8)
+ *fill*         0x0000000040101004        0x4 
+                0x0000000040101008                __data_end = .
+                0x0000000040101000                __data_load_start = LOADADDR (.data)
+
+.igot.plt       0x0000000040101008        0x0
+ .igot.plt      0x0000000040101008        0x0 build/O0/kernel/main.o
+
+.bss            0x0000000040101010        0x8
+                0x0000000040101010                __bss_start = .
+ *(.bss)
+ .bss           0x0000000040101010        0x8 build/O0/kernel/main.o
+                0x0000000040101010                zero_value
+                0x0000000040101014                boot_result
+ .bss           0x0000000040101018        0x0 build/O0/lib/memory.o
+ .bss           0x0000000040101018        0x0 build/O0/lib/string.o
+ .bss           0x0000000040101018        0x0 build/O0/drivers/uart.o
+ .bss           0x0000000040101018        0x0 build/O0/boot/start.o
+ *(.bss.*)
+ *(COMMON)
+                0x0000000040101018                . = ALIGN (0x8)
+                0x0000000040101018                __bss_end = .
+
+.stack          0x0000000040101020    0x10000
+                0x0000000040101020                __stack_bottom = .
+                0x0000000040111020                . = (. + 0x10000)
+ *fill*         0x0000000040101020    0x10000 
+                0x0000000040111020                __stack_top = .
+                0x0000000040111020                __image_end = .
+                0x0000000048080000                __ram_end = (ORIGIN (RAM) + LENGTH (RAM))
+
+/DISCARD/
+ *(.comment)
+ *(.note.GNU-stack)
+ *(.eh_frame*)
+                0x0000000000000001                ASSERT ((__image_end <= __ram_end), Image exceeds RAM)
+                0x0000000000000001                ASSERT (((__stack_top & 0xf) == 0x0), Invalid stack alignment)
+                0x0000000000000001                ASSERT ((__data_load_start == __data_start), Unexpected DATA layout)
+LOAD build/O0/kernel/main.o
+LOAD build/O0/lib/memory.o
+LOAD build/O0/lib/string.o
+LOAD build/O0/drivers/uart.o
+LOAD build/O0/boot/start.o
+OUTPUT(build/O0/boot.elf elf64-littleaarch64)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000      0x7ad
+ .debug_info    0x0000000000000000      0x219 build/O0/kernel/main.o
+ .debug_info    0x0000000000000219      0x2a1 build/O0/lib/memory.o
+ .debug_info    0x00000000000004ba       0xd4 build/O0/lib/string.o
+ .debug_info    0x000000000000058e      0x1e4 build/O0/drivers/uart.o
+ .debug_info    0x0000000000000772       0x3b build/O0/boot/start.o
+
+.debug_abbrev   0x0000000000000000      0x3ca
+ .debug_abbrev  0x0000000000000000      0x133 build/O0/kernel/main.o
+ .debug_abbrev  0x0000000000000133       0xde build/O0/lib/memory.o
+ .debug_abbrev  0x0000000000000211       0x88 build/O0/lib/string.o
+ .debug_abbrev  0x0000000000000299      0x109 build/O0/drivers/uart.o
+ .debug_abbrev  0x00000000000003a2       0x28 build/O0/boot/start.o
+
+.debug_aranges  0x0000000000000000       0xf0
+ .debug_aranges
+                0x0000000000000000       0x30 build/O0/kernel/main.o
+ .debug_aranges
+                0x0000000000000030       0x30 build/O0/lib/memory.o
+ .debug_aranges
+                0x0000000000000060       0x30 build/O0/lib/string.o
+ .debug_aranges
+                0x0000000000000090       0x30 build/O0/drivers/uart.o
+ .debug_aranges
+                0x00000000000000c0       0x30 build/O0/boot/start.o
+
+.debug_line     0x0000000000000000      0x439
+ .debug_line    0x0000000000000000       0xfb build/O0/kernel/main.o
+ .debug_line    0x00000000000000fb      0x135 build/O0/lib/memory.o
+ .debug_line    0x0000000000000230       0x6b build/O0/lib/string.o
+ .debug_line    0x000000000000029b      0x12b build/O0/drivers/uart.o
+ .debug_line    0x00000000000003c6       0x73 build/O0/boot/start.o
+
+.debug_str      0x0000000000000000      0x3ad
+ .debug_str     0x0000000000000000      0x3ad build/O0/kernel/main.o
+                                        0x206 (size before relaxing)
+ .debug_str     0x00000000000003ad      0x1c2 build/O0/lib/memory.o
+ .debug_str     0x00000000000003ad      0x19c build/O0/lib/string.o
+ .debug_str     0x00000000000003ad      0x1d6 build/O0/drivers/uart.o
+ .debug_str     0x00000000000003ad       0x63 build/O0/boot/start.o
+
+.debug_line_str
+                0x0000000000000000       0xf8
+ .debug_line_str
+                0x0000000000000000       0xf8 build/O0/kernel/main.o
+                                        0x108 (size before relaxing)
+ .debug_line_str
+                0x00000000000000f8       0xef build/O0/lib/memory.o
+ .debug_line_str
+                0x00000000000000f8       0xe2 build/O0/lib/string.o
+ .debug_line_str
+                0x00000000000000f8       0xf7 build/O0/drivers/uart.o
+ .debug_line_str
+                0x00000000000000f8       0x50 build/O0/boot/start.o
+
+.debug_frame    0x0000000000000000      0x260
+ .debug_frame   0x0000000000000000       0x60 build/O0/kernel/main.o
+ .debug_frame   0x0000000000000060       0x90 build/O0/lib/memory.o
+ .debug_frame   0x00000000000000f0       0x30 build/O0/lib/string.o
+ .debug_frame   0x0000000000000120      0x140 build/O0/drivers/uart.o

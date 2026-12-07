@@ -1,0 +1,151 @@
+
+Discarded input sections
+
+ .note.GNU-stack
+                0x0000000000000000        0x0 start.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 stack_test.o
+ .comment       0x0000000000000000       0x2e kernel.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 kernel.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM              0x0000000040080000 0x0000000007f80000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x0000000040080000                . = ORIGIN (RAM)
+                0x0000000040080000                __image_start = .
+
+.text           0x0000000040080000      0x104
+                0x0000000040080000                __text_start = .
+ *(.text.boot)
+ .text.boot     0x0000000040080000       0xa8 start.o
+                0x0000000040080000                _start
+                0x0000000040080028                stack_initialized
+                0x0000000040080034                stack_push_done
+                0x0000000040080038                stack_pop_done
+                0x0000000040080048                asm_call_done
+                0x0000000040080058                c_call_done
+                0x0000000040080090                boot_success
+                0x0000000040080094                boot_error
+ *(.text)
+ .text          0x00000000400800a8        0x0 start.o
+ .text          0x00000000400800a8       0x2c stack_test.o
+                0x00000000400800a8                asm_add
+                0x00000000400800b0                asm_compute
+ .text          0x00000000400800d4       0x30 kernel.o
+                0x00000000400800d4                kernel_test
+ *(.text.*)
+                0x0000000040080104                __text_end = .
+
+.iplt           0x0000000040080104        0x0
+ .iplt          0x0000000040080104        0x0 start.o
+
+.rodata         0x0000000040080110        0x0
+                0x0000000040080110                __rodata_start = .
+ *(.rodata)
+ *(.rodata.*)
+                0x0000000040080110                __rodata_end = .
+
+.eh_frame       0x0000000040080110       0x4c
+ *(.eh_frame)
+ .eh_frame      0x0000000040080110       0x4c stack_test.o
+                                         0x50 (size before relaxing)
+ *(.eh_frame.*)
+
+.rela.dyn       0x0000000040080160        0x0
+ .rela.iplt     0x0000000040080160        0x0 start.o
+ .rela.text.boot
+                0x0000000040080160        0x0 start.o
+
+.data           0x0000000040081000        0x0
+                0x0000000040081000                __data_start = .
+ *(.data)
+ .data          0x0000000040081000        0x0 start.o
+ .data          0x0000000040081000        0x0 stack_test.o
+ .data          0x0000000040081000        0x0 kernel.o
+ *(.data.*)
+                0x0000000040081000                . = ALIGN (0x8)
+                0x0000000040081000                __data_end = .
+                0x0000000040081000                __data_load_start = LOADADDR (.data)
+
+.igot.plt       0x0000000040081000        0x0
+ .igot.plt      0x0000000040081000        0x0 start.o
+
+.bss            0x0000000040081000        0x0
+                0x0000000040081000                __bss_start = .
+ *(.bss)
+ .bss           0x0000000040081000        0x0 start.o
+ .bss           0x0000000040081000        0x0 stack_test.o
+ .bss           0x0000000040081000        0x0 kernel.o
+ *(.bss.*)
+ *(COMMON)
+                0x0000000040081000                . = ALIGN (0x8)
+                0x0000000040081000                __bss_end = .
+
+.stack          0x0000000040081000    0x10000
+                0x0000000040081000                __stack_bottom = .
+                0x0000000040091000                . = (. + 0x10000)
+ *fill*         0x0000000040081000    0x10000 
+                0x0000000040091000                __stack_top = .
+                0x0000000040091000                __image_end = .
+                0x0000000048000000                __ram_end = (ORIGIN (RAM) + LENGTH (RAM))
+                0x0000000000011000                __image_size = (__image_end - __image_start)
+
+/DISCARD/
+ *(.comment)
+ *(.note.GNU-stack)
+                0x0000000000000001                ASSERT ((__image_end <= __ram_end), Image exceeds RAM)
+                0x0000000000000001                ASSERT (((__stack_top & 0xf) == 0x0), Stack top is not aligned)
+                0x0000000000000001                ASSERT (((__stack_top - __stack_bottom) == 0x10000), Incorrect stack size)
+LOAD start.o
+LOAD stack_test.o
+LOAD kernel.o
+OUTPUT(boot.elf elf64-littleaarch64)
+LOAD linker stubs
+
+.debug_line     0x0000000000000000      0x126
+ .debug_line    0x0000000000000000       0x75 start.o
+ .debug_line    0x0000000000000075       0x55 stack_test.o
+ .debug_line    0x00000000000000ca       0x5c kernel.o
+
+.debug_line_str
+                0x0000000000000000       0x9d
+ .debug_line_str
+                0x0000000000000000       0x9d start.o
+                                         0x4a (size before relaxing)
+ .debug_line_str
+                0x000000000000009d       0x4f stack_test.o
+ .debug_line_str
+                0x000000000000009d       0xdc kernel.o
+
+.debug_info     0x0000000000000000      0x14a
+ .debug_info    0x0000000000000000       0x3b start.o
+ .debug_info    0x000000000000003b       0x48 stack_test.o
+ .debug_info    0x0000000000000083       0xc7 kernel.o
+
+.debug_abbrev   0x0000000000000000       0xd1
+ .debug_abbrev  0x0000000000000000       0x28 start.o
+ .debug_abbrev  0x0000000000000028       0x28 stack_test.o
+ .debug_abbrev  0x0000000000000050       0x81 kernel.o
+
+.debug_aranges  0x0000000000000000       0x90
+ .debug_aranges
+                0x0000000000000000       0x30 start.o
+ .debug_aranges
+                0x0000000000000030       0x30 stack_test.o
+ .debug_aranges
+                0x0000000000000060       0x30 kernel.o
+
+.debug_str      0x0000000000000000      0x1cb
+ .debug_str     0x0000000000000000      0x1cb start.o
+                                         0x5d (size before relaxing)
+ .debug_str     0x00000000000001cb       0x6f stack_test.o
+ .debug_str     0x00000000000001cb      0x166 kernel.o
+
+.debug_frame    0x0000000000000000       0x30
+ .debug_frame   0x0000000000000000       0x30 kernel.o

@@ -1,0 +1,92 @@
+
+boot.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000040080000 <_start>:
+    40080000:	d5384240 	mrs	x0, currentel
+    40080004:	d342fc00 	lsr	x0, x0, #2
+    40080008:	f100041f 	cmp	x0, #0x1
+    4008000c:	54000441 	b.ne	40080094 <boot_error>  // b.any
+    40080010:	d5034fdf 	msr	daifset, #0xf
+    40080014:	d50041bf 	msr	spsel, #0x1
+    40080018:	58000440 	ldr	x0, 400800a0 <boot_error+0xc>
+    4008001c:	9100001f 	mov	sp, x0
+    40080020:	d280001d 	mov	x29, #0x0                   	// #0
+    40080024:	d280001e 	mov	x30, #0x0                   	// #0
+
+0000000040080028 <stack_initialized>:
+    40080028:	d2822220 	mov	x0, #0x1111                	// #4369
+    4008002c:	d2844441 	mov	x1, #0x2222                	// #8738
+    40080030:	a9bf07e0 	stp	x0, x1, [sp, #-16]!
+
+0000000040080034 <stack_push_done>:
+    40080034:	a8c10fe2 	ldp	x2, x3, [sp], #16
+
+0000000040080038 <stack_pop_done>:
+    40080038:	d2866673 	mov	x19, #0x3333                	// #13107
+    4008003c:	d2800140 	mov	x0, #0xa                   	// #10
+    40080040:	d2800281 	mov	x1, #0x14                  	// #20
+    40080044:	9400001b 	bl	400800b0 <asm_compute>
+
+0000000040080048 <asm_call_done>:
+    40080048:	aa0003f4 	mov	x20, x0
+    4008004c:	528000c0 	mov	w0, #0x6                   	// #6
+    40080050:	528000e1 	mov	w1, #0x7                   	// #7
+    40080054:	94000020 	bl	400800d4 <kernel_test>
+
+0000000040080058 <c_call_done>:
+    40080058:	aa0003f5 	mov	x21, x0
+    4008005c:	f100a29f 	cmp	x20, #0x28
+    40080060:	540001a1 	b.ne	40080094 <boot_error>  // b.any
+    40080064:	f100aabf 	cmp	x21, #0x2a
+    40080068:	54000161 	b.ne	40080094 <boot_error>  // b.any
+    4008006c:	f10cce7f 	cmp	x19, #0x333
+    40080070:	d2866669 	mov	x9, #0x3333                	// #13107
+    40080074:	eb09027f 	cmp	x19, x9
+    40080078:	540000e1 	b.ne	40080094 <boot_error>  // b.any
+    4008007c:	58000129 	ldr	x9, 400800a0 <boot_error+0xc>
+    40080080:	910003ea 	mov	x10, sp
+    40080084:	eb0a013f 	cmp	x9, x10
+    40080088:	54000061 	b.ne	40080094 <boot_error>  // b.any
+    4008008c:	d2800036 	mov	x22, #0x1                   	// #1
+
+0000000040080090 <boot_success>:
+    40080090:	14000000 	b	40080090 <boot_success>
+
+0000000040080094 <boot_error>:
+    40080094:	d2800016 	mov	x22, #0x0                   	// #0
+    40080098:	14000000 	b	40080098 <boot_error+0x4>
+    4008009c:	00000000 	udf	#0
+    400800a0:	40091000 	.word	0x40091000
+    400800a4:	00000000 	.word	0x00000000
+
+00000000400800a8 <asm_add>:
+    400800a8:	8b010000 	add	x0, x0, x1
+    400800ac:	d65f03c0 	ret
+
+00000000400800b0 <asm_compute>:
+    400800b0:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+    400800b4:	910003fd 	mov	x29, sp
+    400800b8:	f9000bf3 	str	x19, [sp, #16]
+    400800bc:	aa0003f3 	mov	x19, x0
+    400800c0:	97fffffa 	bl	400800a8 <asm_add>
+    400800c4:	8b130000 	add	x0, x0, x19
+    400800c8:	f9400bf3 	ldr	x19, [sp, #16]
+    400800cc:	a8c27bfd 	ldp	x29, x30, [sp], #32
+    400800d0:	d65f03c0 	ret
+
+00000000400800d4 <kernel_test>:
+    400800d4:	d10083ff 	sub	sp, sp, #0x20
+    400800d8:	b9000fe0 	str	w0, [sp, #12]
+    400800dc:	b9000be1 	str	w1, [sp, #8]
+    400800e0:	b9400fe0 	ldr	w0, [sp, #12]
+    400800e4:	b9001fe0 	str	w0, [sp, #28]
+    400800e8:	b9400be0 	ldr	w0, [sp, #8]
+    400800ec:	b9001be0 	str	w0, [sp, #24]
+    400800f0:	b9401fe1 	ldr	w1, [sp, #28]
+    400800f4:	b9401be0 	ldr	w0, [sp, #24]
+    400800f8:	1b007c20 	mul	w0, w1, w0
+    400800fc:	910083ff 	add	sp, sp, #0x20
+    40080100:	d65f03c0 	ret
