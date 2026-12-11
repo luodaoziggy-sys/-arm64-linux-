@@ -1,0 +1,337 @@
+
+Discarded input sections
+
+ .comment       0x0000000000000000       0x2e build/O0/kernel/main.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/kernel/main.o
+ .comment       0x0000000000000000       0x2e build/O0/drivers/uart.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/drivers/uart.o
+ .comment       0x0000000000000000       0x2e build/O0/kernel/cpu.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/kernel/cpu.o
+ .comment       0x0000000000000000       0x2e build/O0/lib/memory.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/lib/memory.o
+ .comment       0x0000000000000000       0x2e build/O0/lib/string.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/lib/string.o
+ .comment       0x0000000000000000       0x2e build/O0/lib/printf.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/lib/printf.o
+ .comment       0x0000000000000000       0x2e build/O0/services/sensor.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/services/sensor.o
+ .comment       0x0000000000000000       0x2e build/O0/app/shell.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/app/shell.o
+ .comment       0x0000000000000000       0x2e build/O0/app/command.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/app/command.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/boot/start.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/O0/boot/vectors.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM              0x0000000040100000 0x0000000007f00000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x0000000040100000                . = ORIGIN (RAM)
+                0x0000000040100000                __image_start = .
+
+.text           0x0000000040100000     0x3be8
+                0x0000000040100000                __text_start = .
+ *(.text.boot)
+ .text.boot     0x0000000040100000       0xb8 build/O0/boot/start.o
+                0x0000000040100000                _start
+                0x0000000040100028                stack_initialized
+                0x0000000040100034                data_init_begin
+                0x000000004010003c                data_copy_loop
+                0x0000000040100050                data_init_done
+                0x0000000040100058                bss_clear_loop
+                0x0000000040100058                bss_init_begin
+                0x0000000040100068                bss_init_done
+                0x000000004010006c                kernel_returned
+                0x0000000040100078                boot_success
+                0x000000004010007c                boot_error
+                0x0000000040100800                . = ALIGN (0x800)
+ *fill*         0x00000000401000b8      0x748 
+ *(.text.vectors)
+ .text.vectors  0x0000000040100800      0x800 build/O0/boot/vectors.o
+                0x0000000040100800                exception_vectors
+                0x0000000040101000                exception_vectors_end
+ *(.text)
+ .text          0x0000000040101000      0x564 build/O0/kernel/main.o
+                0x000000004010134c                gateway_ready_checkpoint
+                0x0000000040101358                kernel_main
+ .text          0x0000000040101564      0x2b8 build/O0/drivers/uart.o
+                0x00000000401015a0                uart_init
+                0x0000000040101670                uart_putc
+                0x00000000401016b4                uart_getc
+                0x0000000040101720                uart_try_getc
+                0x000000004010178c                uart_puts
+                0x00000000401017e8                uart_flush
+ .text          0x000000004010181c      0x200 build/O0/kernel/cpu.o
+                0x00000000401018c4                cpu_show_state
+ .text          0x0000000040101a1c      0x258 build/O0/lib/memory.o
+                0x0000000040101a1c                memset
+                0x0000000040101a80                memcpy
+                0x0000000040101af0                memmove
+                0x0000000040101bd0                memcmp
+ .text          0x0000000040101c74       0x40 build/O0/lib/string.o
+                0x0000000040101c74                strlen
+ .text          0x0000000040101cb4      0xe30 build/O0/lib/printf.o
+                0x00000000401020ac                kvformat
+                0x00000000401028b4                kvprintf
+                0x0000000040102908                kprintf
+                0x0000000040102a00                ksnprintf
+ .text          0x0000000040102ae4      0x3bc build/O0/services/sensor.o
+                0x0000000040102ae4                sensor_init
+                0x0000000040102bb0                sensor_scan
+                0x0000000040102da4                sensor_set_value
+                0x0000000040102e00                sensor_set_threshold
+                0x0000000040102e40                sensor_get_threshold
+                0x0000000040102e50                sensor_get
+                0x0000000040102e94                sensor_get_stats
+ .text          0x0000000040102ea0      0x3c8 build/O0/app/shell.o
+                0x0000000040102ed4                shell_readline
+                0x00000000401030cc                shell_split
+                0x00000000401031d0                shell_run
+ .text          0x0000000040103268      0x948 build/O0/app/command.o
+                0x0000000040103aa0                command_execute
+ .text          0x0000000040103bb0        0x0 build/O0/boot/start.o
+ .text          0x0000000040103bb0       0x38 build/O0/boot/vectors.o
+                0x0000000040103bb0                exception_init
+                0x0000000040103bc0                exception_trigger_instruction
+                0x0000000040103bc0                trigger_sync_exception
+                0x0000000040103bc8                exception_capture
+                0x0000000040103bdc                exception_halt
+ *(.text.*)
+                0x0000000040103be8                __text_end = .
+
+.iplt           0x0000000040103be8        0x0
+ .iplt          0x0000000040103be8        0x0 build/O0/kernel/main.o
+
+.rodata         0x0000000040103bf0      0x9b3
+                0x0000000040103bf0                __rodata_start = .
+ *(.rodata)
+ .rodata        0x0000000040103bf0      0x1fc build/O0/kernel/main.o
+ *fill*         0x0000000040103dec        0x4 
+ .rodata        0x0000000040103df0      0x108 build/O0/kernel/cpu.o
+ .rodata        0x0000000040103ef8       0x31 build/O0/lib/printf.o
+ *fill*         0x0000000040103f29        0x7 
+ .rodata        0x0000000040103f30       0x20 build/O0/services/sensor.o
+ .rodata        0x0000000040103f50       0x53 build/O0/app/shell.o
+ *fill*         0x0000000040103fa3        0x5 
+ .rodata        0x0000000040103fa8      0x5fb build/O0/app/command.o
+ *(.rodata.*)
+                0x00000000401045a3                __rodata_end = .
+
+.rela.dyn       0x00000000401045a8        0x0
+ .rela.iplt     0x00000000401045a8        0x0 build/O0/kernel/main.o
+ .rela.text.boot
+                0x00000000401045a8        0x0 build/O0/kernel/main.o
+
+.data           0x0000000040105000        0x8
+                0x0000000040105000                __data_start = .
+ *(.data)
+ .data          0x0000000040105000        0x4 build/O0/kernel/main.o
+                0x0000000040105000                boot_magic
+ .data          0x0000000040105004        0x0 build/O0/drivers/uart.o
+ .data          0x0000000040105004        0x0 build/O0/kernel/cpu.o
+ .data          0x0000000040105004        0x0 build/O0/lib/memory.o
+ .data          0x0000000040105004        0x0 build/O0/lib/string.o
+ .data          0x0000000040105004        0x0 build/O0/lib/printf.o
+ .data          0x0000000040105004        0x4 build/O0/services/sensor.o
+ .data          0x0000000040105008        0x0 build/O0/app/shell.o
+ .data          0x0000000040105008        0x0 build/O0/app/command.o
+ .data          0x0000000040105008        0x0 build/O0/boot/start.o
+ .data          0x0000000040105008        0x0 build/O0/boot/vectors.o
+ *(.data.*)
+                0x0000000040105008                . = ALIGN (0x8)
+                0x0000000040105008                __data_end = .
+                0x0000000040105000                __data_load_start = LOADADDR (.data)
+
+.igot.plt       0x0000000040105008        0x0
+ .igot.plt      0x0000000040105008        0x0 build/O0/kernel/main.o
+
+.bss            0x0000000040105010       0xa0
+                0x0000000040105010                __bss_start = .
+ *(.bss)
+ .bss           0x0000000040105010        0xc build/O0/kernel/main.o
+                0x0000000040105010                bss_probe
+                0x0000000040105014                boot_result
+                0x0000000040105018                gateway_state
+ .bss           0x000000004010501c        0x0 build/O0/drivers/uart.o
+ .bss           0x000000004010501c        0x0 build/O0/kernel/cpu.o
+ .bss           0x000000004010501c        0x0 build/O0/lib/memory.o
+ .bss           0x000000004010501c        0x0 build/O0/lib/string.o
+ .bss           0x000000004010501c        0x0 build/O0/lib/printf.o
+ *fill*         0x000000004010501c        0x4 
+ .bss           0x0000000040105020       0x88 build/O0/services/sensor.o
+ .bss           0x00000000401050a8        0x4 build/O0/app/shell.o
+ .bss           0x00000000401050ac        0x0 build/O0/app/command.o
+ .bss           0x00000000401050ac        0x0 build/O0/boot/start.o
+ .bss           0x00000000401050ac        0x0 build/O0/boot/vectors.o
+ *(.bss.*)
+ *(COMMON)
+                0x00000000401050b0                . = ALIGN (0x8)
+ *fill*         0x00000000401050ac        0x4 
+                0x00000000401050b0                __bss_end = .
+
+.stack          0x00000000401050b0    0x10000
+                0x00000000401050b0                __stack_bottom = .
+                0x00000000401150b0                . = (. + 0x10000)
+ *fill*         0x00000000401050b0    0x10000 
+                0x00000000401150b0                __stack_top = .
+                0x00000000401150b0                __image_end = .
+                0x0000000048000000                __ram_end = (ORIGIN (RAM) + LENGTH (RAM))
+
+/DISCARD/
+ *(.comment)
+ *(.note.GNU-stack)
+ *(.eh_frame*)
+                0x0000000000000001                ASSERT (((exception_vectors & 0x7ff) == 0x0), Vector alignment error)
+                0x0000000000000001                ASSERT (((exception_vectors_end - exception_vectors) == 0x800), Vector size error)
+                0x0000000000000001                ASSERT ((__image_end <= __ram_end), Image exceeds RAM)
+                0x0000000000000001                ASSERT (((__stack_top & 0xf) == 0x0), Stack top is not aligned)
+                0x0000000000000001                ASSERT ((__data_load_start == __data_start), Unexpected split DATA address)
+LOAD build/O0/kernel/main.o
+LOAD build/O0/drivers/uart.o
+LOAD build/O0/kernel/cpu.o
+LOAD build/O0/lib/memory.o
+LOAD build/O0/lib/string.o
+LOAD build/O0/lib/printf.o
+LOAD build/O0/services/sensor.o
+LOAD build/O0/app/shell.o
+LOAD build/O0/app/command.o
+LOAD build/O0/boot/start.o
+LOAD build/O0/boot/vectors.o
+OUTPUT(build/O0/boot.elf elf64-littleaarch64)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000     0x2177
+ .debug_info    0x0000000000000000      0x51b build/O0/kernel/main.o
+ .debug_info    0x000000000000051b      0x1f8 build/O0/drivers/uart.o
+ .debug_info    0x0000000000000713      0x289 build/O0/kernel/cpu.o
+ .debug_info    0x000000000000099c      0x2ab build/O0/lib/memory.o
+ .debug_info    0x0000000000000c47       0xd4 build/O0/lib/string.o
+ .debug_info    0x0000000000000d1b      0x729 build/O0/lib/printf.o
+ .debug_info    0x0000000000001444      0x331 build/O0/services/sensor.o
+ .debug_info    0x0000000000001775      0x29f build/O0/app/shell.o
+ .debug_info    0x0000000000001a14      0x6d6 build/O0/app/command.o
+ .debug_info    0x00000000000020ea       0x3b build/O0/boot/start.o
+ .debug_info    0x0000000000002125       0x52 build/O0/boot/vectors.o
+
+.debug_abbrev   0x0000000000000000      0xbfc
+ .debug_abbrev  0x0000000000000000      0x204 build/O0/kernel/main.o
+ .debug_abbrev  0x0000000000000204      0x111 build/O0/drivers/uart.o
+ .debug_abbrev  0x0000000000000315       0xe0 build/O0/kernel/cpu.o
+ .debug_abbrev  0x00000000000003f5       0xe5 build/O0/lib/memory.o
+ .debug_abbrev  0x00000000000004da       0x88 build/O0/lib/string.o
+ .debug_abbrev  0x0000000000000562      0x1cb build/O0/lib/printf.o
+ .debug_abbrev  0x000000000000072d      0x173 build/O0/services/sensor.o
+ .debug_abbrev  0x00000000000008a0      0x150 build/O0/app/shell.o
+ .debug_abbrev  0x00000000000009f0      0x1be build/O0/app/command.o
+ .debug_abbrev  0x0000000000000bae       0x28 build/O0/boot/start.o
+ .debug_abbrev  0x0000000000000bd6       0x26 build/O0/boot/vectors.o
+
+.debug_aranges  0x0000000000000000      0x220
+ .debug_aranges
+                0x0000000000000000       0x30 build/O0/kernel/main.o
+ .debug_aranges
+                0x0000000000000030       0x30 build/O0/drivers/uart.o
+ .debug_aranges
+                0x0000000000000060       0x30 build/O0/kernel/cpu.o
+ .debug_aranges
+                0x0000000000000090       0x30 build/O0/lib/memory.o
+ .debug_aranges
+                0x00000000000000c0       0x30 build/O0/lib/string.o
+ .debug_aranges
+                0x00000000000000f0       0x30 build/O0/lib/printf.o
+ .debug_aranges
+                0x0000000000000120       0x30 build/O0/services/sensor.o
+ .debug_aranges
+                0x0000000000000150       0x30 build/O0/app/shell.o
+ .debug_aranges
+                0x0000000000000180       0x30 build/O0/app/command.o
+ .debug_aranges
+                0x00000000000001b0       0x30 build/O0/boot/start.o
+ .debug_aranges
+                0x00000000000001e0       0x40 build/O0/boot/vectors.o
+
+.debug_line     0x0000000000000000     0x1363
+ .debug_line    0x0000000000000000      0x318 build/O0/kernel/main.o
+ .debug_line    0x0000000000000318      0x155 build/O0/drivers/uart.o
+ .debug_line    0x000000000000046d       0xb3 build/O0/kernel/cpu.o
+ .debug_line    0x0000000000000520      0x133 build/O0/lib/memory.o
+ .debug_line    0x0000000000000653       0x6b build/O0/lib/string.o
+ .debug_line    0x00000000000006be      0x47c build/O0/lib/printf.o
+ .debug_line    0x0000000000000b3a      0x188 build/O0/services/sensor.o
+ .debug_line    0x0000000000000cc2      0x1fb build/O0/app/shell.o
+ .debug_line    0x0000000000000ebd      0x3d1 build/O0/app/command.o
+ .debug_line    0x000000000000128e       0x6b build/O0/boot/start.o
+ .debug_line    0x00000000000012f9       0x6a build/O0/boot/vectors.o
+
+.debug_str      0x0000000000000000      0x875
+ .debug_str     0x0000000000000000      0x875 build/O0/kernel/main.o
+                                        0x368 (size before relaxing)
+ .debug_str     0x0000000000000875      0x1d6 build/O0/drivers/uart.o
+ .debug_str     0x0000000000000875      0x20e build/O0/kernel/cpu.o
+ .debug_str     0x0000000000000875      0x1c2 build/O0/lib/memory.o
+ .debug_str     0x0000000000000875      0x19c build/O0/lib/string.o
+ .debug_str     0x0000000000000875      0x344 build/O0/lib/printf.o
+ .debug_str     0x0000000000000875      0x264 build/O0/services/sensor.o
+ .debug_str     0x0000000000000875      0x204 build/O0/app/shell.o
+ .debug_str     0x0000000000000875      0x35d build/O0/app/command.o
+ .debug_str     0x0000000000000875       0x64 build/O0/boot/start.o
+ .debug_str     0x0000000000000875       0x97 build/O0/boot/vectors.o
+
+.debug_line_str
+                0x0000000000000000      0x1aa
+ .debug_line_str
+                0x0000000000000000      0x1aa build/O0/kernel/main.o
+                                        0x137 (size before relaxing)
+ .debug_line_str
+                0x00000000000001aa       0xf9 build/O0/drivers/uart.o
+ .debug_line_str
+                0x00000000000001aa      0x100 build/O0/kernel/cpu.o
+ .debug_line_str
+                0x00000000000001aa       0xf1 build/O0/lib/memory.o
+ .debug_line_str
+                0x00000000000001aa       0xe4 build/O0/lib/string.o
+ .debug_line_str
+                0x00000000000001aa      0x11e build/O0/lib/printf.o
+ .debug_line_str
+                0x00000000000001aa      0x103 build/O0/services/sensor.o
+ .debug_line_str
+                0x00000000000001aa      0x104 build/O0/app/shell.o
+ .debug_line_str
+                0x00000000000001aa      0x10f build/O0/app/command.o
+ .debug_line_str
+                0x00000000000001aa       0x51 build/O0/boot/start.o
+ .debug_line_str
+                0x00000000000001aa       0x53 build/O0/boot/vectors.o
+
+.debug_frame    0x0000000000000000      0x968
+ .debug_frame   0x0000000000000000       0xe8 build/O0/kernel/main.o
+ .debug_frame   0x00000000000000e8      0x140 build/O0/drivers/uart.o
+ .debug_frame   0x0000000000000228      0x118 build/O0/kernel/cpu.o
+ .debug_frame   0x0000000000000340       0x90 build/O0/lib/memory.o
+ .debug_frame   0x00000000000003d0       0x30 build/O0/lib/string.o
+ .debug_frame   0x0000000000000400      0x1c8 build/O0/lib/printf.o
+ .debug_frame   0x00000000000005c8       0xf8 build/O0/services/sensor.o
+ .debug_frame   0x00000000000006c0       0xa0 build/O0/app/shell.o
+ .debug_frame   0x0000000000000760      0x208 build/O0/app/command.o
+
+.debug_rnglists
+                0x0000000000000000       0x39
+ .debug_rnglists
+                0x0000000000000000       0x17 build/O0/lib/printf.o
+ .debug_rnglists
+                0x0000000000000017       0x22 build/O0/boot/vectors.o
