@@ -6,7 +6,7 @@
 #include "log.h"
 #include "cpu.h"
 #include "exception.h"
-#include "sensor.h"
+#include "../include/sensor.h"
 #include "shell.h"
 #define ERR_DATA (1U << 0)
 #define ERR_BSS (1U << 1)

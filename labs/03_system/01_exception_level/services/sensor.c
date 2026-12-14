@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
-#include "sensor.h"
+#include "../include/sensor.h"
 _Static_assert(SENSOR_COUNT > 0 && SENSOR_COUNT <= 32, "Invalid sensor count");
 _Static_assert(sizeof(struct Sensor) == 12, "Unexpected Sensor layout");
 static const int32_t default_samples[SENSOR_COUNT] = {

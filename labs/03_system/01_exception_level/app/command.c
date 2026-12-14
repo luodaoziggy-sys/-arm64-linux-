@@ -2,7 +2,7 @@
 #include <stddef.h>
 #include <limits.h>
 #include "command.h"
-#include "sensor.h"
+#include "../include/sensor.h"
 #include "kprintf.h"
 #include "log.h"
 typedef void (*command_fn)(int argc, char *argv[]);
